@@ -1,0 +1,3 @@
+funkySetFields -time 0 -keepPatches -field T -expression "1 - pos().y+0.1*sin(pi*pos().x)*sin(2*pi*pos().y)" -condition "pos().y <= 0.5"
+
+funkySetFields -time 0 -keepPatches -field gl -expression "1" -condition "pos().y <= 0.5"

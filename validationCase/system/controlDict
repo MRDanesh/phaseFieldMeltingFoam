@@ -1,0 +1,94 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  6
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     meltimgFoamFavierModified;
+
+startFrom       latestTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         1000000;
+
+deltaT          1e-2;
+
+writeControl    runTime;
+
+writeInterval   1000;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+
+writePrecision  10;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   6;
+
+runTimeModifiable yes;
+
+adjustTimeStep  true;
+
+maxCo           0.01;
+
+maxDeltaT       2e-1;
+
+functions
+{
+    //#includeFunc singleGraph
+
+   SR
+   {
+      type strainRate;
+      libs ("libstrainRate.so");
+      executeControl timeStep;
+      writeControl writeTime;
+   }
+
+   vor
+   {
+      type vorticity;
+      libs ("libvorticity.so");
+      executeControl timeStep;
+      writeControl writeTime;
+   }
+
+   gradTemperature
+    {
+        type            grad;
+        libs            ("libfieldFunctionObjects.so");
+
+        field           T;              // Field to calculate the gradient of
+        writeControl    writeTime;      // Frequency of writing the results
+
+        boundaryField
+        {
+            bottomWall    // Replace with your wall patch name
+            {
+                type    wall;         // Use patch for a specific boundary
+            }
+        }
+    }
+
+}
+
+
+// ************************************************************************* //
